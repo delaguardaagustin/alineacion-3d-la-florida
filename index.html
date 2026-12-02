@@ -105,6 +105,9 @@ p{margin:0}
 .menu-btn[aria-expanded="true"] span::after{transform:translateY(-7px) rotate(-45deg)}
 .menu-movil{position:fixed;inset:calc(66px + env(safe-area-inset-top,0px)) 0 0;z-index:70;background:var(--azul);color:#fff;overflow-y:auto;overscroll-behavior:contain;padding:8px max(20px,env(safe-area-inset-left,0px)) calc(28px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;opacity:0;transform:translateY(-12px);transition:opacity .25s,transform .3s}
 .menu-movil.abierto{opacity:1;transform:none}
+.menu-movil[hidden]{display:none!important}
+.menu-movil:not(.abierto){pointer-events:none}
+.letrero[hidden]{display:none!important}
 .menu-movil .franjas{margin:0 calc(-1*max(20px,env(safe-area-inset-left,0px))) 8px}
 .mm-links{list-style:none;margin:0;padding:0}
 .mm-links li{border-bottom:1px solid rgba(255,255,255,.1)}
