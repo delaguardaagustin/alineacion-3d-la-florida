@@ -80,9 +80,38 @@ p{margin:0}
 .nav a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;background:var(--amarillo);transform:scaleX(0);transform-origin:left;transition:transform .25s}
 .nav a:hover{color:#fff}.nav a:hover::after{transform:scaleX(1)}
 .cab .bt{min-height:46px;padding:0 18px;font-size:.95rem}
-.cab-tel{display:none}
-@media (max-width:980px){.nav,.cab .bt-rojo{display:none}.cab-tel{display:inline-flex}}
-@media (max-width:440px){.cab .envol{gap:12px;min-height:66px}.marca svg{width:38px;height:38px}.marca small{font-size:.72rem}.cab .bt{padding:0 14px}}
+.cab-tel,.menu-btn{display:none}
+@media (max-width:980px){.nav,.cab .bt-rojo{display:none}.cab-tel,.menu-btn{display:inline-flex}}
+@media (max-width:440px){.cab .envol{gap:10px;min-height:66px}.marca svg{width:38px;height:38px}.marca small{font-size:.72rem}.cab .cab-tel{width:46px;padding:0}.cab-tel .txt{display:none}}
+/* menú del celular */
+.menu-btn{width:46px;height:46px;border-radius:12px;border:2px solid rgba(255,255,255,.35);background:transparent;color:#fff;cursor:pointer;align-items:center;justify-content:center;flex:none;transition:border-color .2s,background-color .2s}
+.menu-btn:hover{border-color:#fff}
+.menu-btn[aria-expanded="true"]{background:var(--amarillo);border-color:var(--amarillo);color:var(--azul)}
+.menu-btn span{position:relative;width:20px;height:2px;background:currentColor;border-radius:2px;transition:background-color .2s}
+.menu-btn span::before,.menu-btn span::after{content:"";position:absolute;left:0;width:20px;height:2px;background:currentColor;border-radius:2px;transition:transform .3s}
+.menu-btn span::before{top:-7px}.menu-btn span::after{top:7px}
+.menu-btn[aria-expanded="true"] span{background:transparent}
+.menu-btn[aria-expanded="true"] span::before{transform:translateY(7px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] span::after{transform:translateY(-7px) rotate(-45deg)}
+.menu-movil{position:fixed;inset:calc(66px + env(safe-area-inset-top,0px)) 0 0;z-index:70;background:var(--azul);color:#fff;overflow-y:auto;overscroll-behavior:contain;padding:8px max(20px,env(safe-area-inset-left,0px)) calc(28px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;opacity:0;transform:translateY(-12px);transition:opacity .25s,transform .3s}
+.menu-movil.abierto{opacity:1;transform:none}
+.menu-movil .franjas{margin:0 calc(-1*max(20px,env(safe-area-inset-left,0px))) 8px}
+.mm-links{list-style:none;margin:0;padding:0}
+.mm-links li{border-bottom:1px solid rgba(255,255,255,.1)}
+.mm-links a{display:flex;align-items:center;gap:16px;padding:16px 4px;text-decoration:none;font-size:1.45rem;font-weight:700;letter-spacing:-.02em;transform:translateX(-10px);opacity:0;transition:transform .35s,opacity .35s,color .2s}
+.menu-movil.abierto .mm-links a{transform:none;opacity:1}
+.menu-movil.abierto .mm-links li:nth-child(2) a{transition-delay:.04s}.menu-movil.abierto .mm-links li:nth-child(3) a{transition-delay:.08s}.menu-movil.abierto .mm-links li:nth-child(4) a{transition-delay:.12s}.menu-movil.abierto .mm-links li:nth-child(5) a{transition-delay:.16s}.menu-movil.abierto .mm-links li:nth-child(6) a{transition-delay:.2s}.menu-movil.abierto .mm-links li:nth-child(7) a{transition-delay:.24s}
+.mm-links a:hover,.mm-links a:focus-visible{color:var(--amarillo)}
+.mm-links small{font-size:.8rem;font-weight:700;color:var(--amarillo);width:24px;letter-spacing:.04em}
+.mm-links a::after{content:"→";margin-left:auto;color:rgba(255,255,255,.4);font-size:1.1rem}
+.mm-acc{display:grid;gap:10px;margin-top:24px}
+.mm-acc .bt{width:100%}
+.mm-datos{margin-top:22px;display:grid;gap:4px;font-size:.95rem;color:var(--claro-azul)}
+.mm-datos b{color:#fff}
+.mm-redes{display:flex;gap:10px;margin-top:16px}
+.mm-redes a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid rgba(255,255,255,.2);text-decoration:none;font-weight:600;font-size:.92rem}
+html.menu-abierto,html.menu-abierto body{overflow:hidden}
+@media (min-width:981px){.menu-movil{display:none!important}}
 
 /* portada: la fachada del taller de fondo */
 .portada{position:relative;color:#fff;background:var(--azul) url(assets/v4/fondo-letrero.jpg) center 30%/cover;isolation:isolate}
@@ -274,10 +303,29 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--azul-mur
     <nav class="nav" aria-label="Secciones">
       <a href="#servicios">Servicios</a><a href="#como">Cómo trabajamos</a><a href="#videos">Videos</a><a href="#galeria">Trabajos</a><a href="#opiniones">Opiniones</a><a href="#visita">Contacto</a>
     </nav>
-    <a class="bt bt-borde cab-tel" href="tel:+56958389066" aria-label="Llamar al +56 9 5838 9066"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Llamar</a>
+    <a class="bt bt-borde cab-tel" href="tel:+56958389066" aria-label="Llamar al +56 9 5838 9066"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span class="txt">Llamar</span></a>
     <a class="bt bt-rojo" href="#cotizar">Cotizar</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-movil" aria-label="Abrir menú"><span></span></button>
   </div>
 </header>
+<div class="menu-movil" id="menu-movil" role="dialog" aria-modal="true" aria-label="Menú" hidden>
+  <div class="franjas" aria-hidden="true"><b></b><b></b><b></b></div>
+  <ul class="mm-links">
+    <li><a href="#inicio"><small>01</small>Inicio</a></li>
+    <li><a href="#servicios"><small>02</small>Servicios</a></li>
+    <li><a href="#como"><small>03</small>Cómo trabajamos</a></li>
+    <li><a href="#videos"><small>04</small>Videos</a></li>
+    <li><a href="#galeria"><small>05</small>Trabajos</a></li>
+    <li><a href="#opiniones"><small>06</small>Opiniones</a></li>
+    <li><a href="#visita"><small>07</small>Dirección y horario</a></li>
+  </ul>
+  <div class="mm-acc">
+    <a class="bt bt-rojo" href="#cotizar">Cotizar por WhatsApp</a>
+    <a class="bt bt-borde" href="tel:+56958389066">Llamar +56 9 5838 9066</a>
+  </div>
+  <div class="mm-datos"><b>Av. Trinidad 1434, La Florida</b><span>Lunes a viernes 9:00 a 19:00 · Sábado 9:00 a 16:00</span></div>
+  <div class="mm-redes"><a href="https://www.instagram.com/juanito_chomba/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@juanitochombabecerra" target="_blank" rel="noopener">TikTok</a></div>
+</div>
 
 <main id="inicio">
 <section class="portada" aria-label="Portada">
@@ -491,6 +539,19 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--azul-mur
 (function(){
 var D=document,W=window,WA='56958389066',BASE='Hola, vi su página web. ',quieto=W.matchMedia('(prefers-reduced-motion: reduce)').matches;
 [].forEach.call(D.querySelectorAll('a[data-wa]'),function(a){a.href='https://wa.me/'+WA+'?text='+encodeURIComponent(BASE+a.getAttribute('data-wa'));a.target='_blank';a.rel='noopener'});
+/* menú del celular */
+(function(){var b=D.querySelector('.menu-btn'),m=D.getElementById('menu-movil'),H=D.documentElement;if(!b||!m)return;
+  function foco(){return [].slice.call(m.querySelectorAll('a,button')).concat([b])}
+  function abrir(){var c=D.querySelector('.cab');if(c)m.style.top=Math.max(0,c.getBoundingClientRect().bottom)+'px';m.hidden=false;H.classList.add('menu-abierto');b.setAttribute('aria-expanded','true');b.setAttribute('aria-label','Cerrar menú');requestAnimationFrame(function(){requestAnimationFrame(function(){if(b.getAttribute('aria-expanded')==='true')m.classList.add('abierto')})});var l=m.querySelector('.mm-links a');if(l)l.focus({preventScroll:true})}
+  function cerrar(volver){if(m.hidden)return;m.classList.remove('abierto');H.classList.remove('menu-abierto');b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Abrir menú');setTimeout(function(){m.hidden=true},280);if(volver)b.focus()}
+  b.addEventListener('click',function(){m.hidden?abrir():cerrar(true)});
+  [].forEach.call(m.querySelectorAll('a'),function(a){a.addEventListener('click',function(e){var h=a.getAttribute('href');
+    if(h&&h.charAt(0)==='#'){var t=D.querySelector(h);if(t){e.preventDefault();cerrar(false);setTimeout(function(){t.scrollIntoView({behavior:quieto?'auto':'smooth',block:'start'});try{history.replaceState(null,'',h)}catch(x){}},30);return}}
+    cerrar(false)})});
+  D.addEventListener('keydown',function(e){if(m.hidden)return;if(e.key==='Escape'){cerrar(true);return}
+    if(e.key==='Tab'){var f=foco(),a=f[0],z=f[f.length-1];if(e.shiftKey&&D.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&D.activeElement===z){e.preventDefault();a.focus()}}});
+  W.addEventListener('resize',function(){if(W.innerWidth>980)cerrar(false)});
+})();
 /* estado: abierto o cerrado según el horario */
 (function(){var e=D.getElementById('estado');if(!e)return;var n=new Date(),d=n.getDay(),h=n.getHours()+n.getMinutes()/60,ab=(d>=1&&d<=5&&h>=9&&h<19)||(d===6&&h>=9&&h<16);
   e.textContent=ab?(d===6?'Abierto hoy hasta las 16:00':'Abierto hoy hasta las 19:00'):'Lunes a viernes 9:00 a 19:00 · Sábado 9:00 a 16:00'})();
