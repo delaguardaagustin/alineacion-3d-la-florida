@@ -13,10 +13,11 @@
 <meta property="og:url" content="https://delaguardaagustin.github.io/alineacion-3d-la-florida/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="assets/icono.png">
+<link rel="icon" href="logo/icono.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="logo/icono-512.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700;800&family=Archivo:wdth,wght@118,900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="asistente.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"AutoRepair","name":"Alineación en 3D","telephone":"+56958389066","email":"jchombabecerra@gmail.com",
@@ -72,8 +73,13 @@ p{margin:0}
 .cab{position:sticky;top:0;z-index:50;background:var(--azul);color:#fff;padding-top:env(safe-area-inset-top,0px);box-shadow:0 1px 0 rgba(255,255,255,.06)}
 .cab .envol{display:flex;align-items:center;gap:28px;min-height:76px}
 .marca{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto;min-width:0}
-.marca svg{width:44px;height:44px;flex:none}
-.marca b{display:block;font-weight:800;font-size:1.15rem;letter-spacing:-.02em;line-height:1.1;white-space:nowrap}
+.marca svg{width:46px;height:46px;flex:none}
+.marca b{display:flex;align-items:center;gap:7px;font-family:'Archivo',var(--f);font-stretch:118%;font-weight:900;font-size:1.12rem;letter-spacing:-.01em;line-height:1.1;white-space:nowrap}
+.marca b em{font-style:normal;background:var(--rojo);color:#fff;border-radius:6px;padding:1px 7px 2px;font-size:.95em}
+.pie-marca{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.pie-marca svg{width:52px;height:52px;flex:none}
+.pie .pie-marca b{display:flex;align-items:center;gap:7px;margin:0;font-family:'Archivo',var(--f);font-stretch:118%;font-weight:900;font-size:1.2rem}
+.pie-marca b em{font-style:normal;background:var(--rojo);color:#fff;border-radius:6px;padding:1px 7px 2px}
 .marca small{display:block;font-size:.78rem;color:var(--claro-azul);white-space:nowrap}
 .nav{display:flex;gap:26px}
 .nav a{text-decoration:none;font-weight:600;font-size:.96rem;color:var(--claro-azul);position:relative}
@@ -293,12 +299,13 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--azul-mur
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="logo-icono" viewBox="0 0 120 120"><rect width="120" height="120" rx="28" fill="#0f2240"/><path d="M10 60h100" stroke="#f4b80a" stroke-width="4" stroke-linecap="round"/><path d="M18 54v12M102 54v12" stroke="#f4b80a" stroke-width="4" stroke-linecap="round"/><circle cx="60" cy="60" r="34" fill="#0f2240" stroke="#fff" stroke-width="11"/><circle cx="60" cy="60" r="40.5" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="6 5.2"/><circle cx="60" cy="60" r="18" fill="none" stroke="#cf1f2a" stroke-width="4.5"/><path d="M60 36v12M60 72v12M36 60h12M72 60h12" stroke="#cf1f2a" stroke-width="4.5" stroke-linecap="round"/><circle cx="60" cy="60" r="6" fill="#f4b80a"/></symbol></svg>
 
 <header class="cab">
   <div class="envol">
     <a class="marca" href="#inicio" aria-label="Alineación en 3D, inicio">
-      <svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="11" fill="#cf1f2a"/><circle cx="22" cy="22" r="11.5" fill="none" stroke="#fff" stroke-width="2.4"/><circle cx="22" cy="22" r="4" fill="#f4b80a"/><path d="M22 5v7M22 32v7M5 22h7M32 22h7" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>
-      <span><b>Alineación en 3D</b><small>Av. Trinidad 1434 · La Florida</small></span>
+      <svg viewBox="0 0 120 120" aria-hidden="true"><use href="#logo-icono"/></svg>
+      <span><b>ALINEACIÓN <em>3D</em></b><small>Av. Trinidad 1434 · La Florida</small></span>
     </a>
     <nav class="nav" aria-label="Secciones">
       <a href="#servicios">Servicios</a><a href="#como">Cómo trabajamos</a><a href="#videos">Videos</a><a href="#galeria">Trabajos</a><a href="#opiniones">Opiniones</a><a href="#visita">Contacto</a>
@@ -513,7 +520,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--azul-mur
 
 <footer class="pie">
   <div class="envol pie-grid">
-    <div><b>Alineación en 3D</b>Alineación, balanceo, tren delantero, frenos y neumáticos en La Florida.</div>
+    <div><div class="pie-marca"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#logo-icono"/></svg><b>ALINEACIÓN <em>3D</em></b></div>Alineación, balanceo, tren delantero, frenos y neumáticos en La Florida.</div>
     <div><b>Contacto</b><a href="tel:+56958389066">+56 9 5838 9066</a><br><a href="mailto:jchombabecerra@gmail.com">jchombabecerra@gmail.com</a></div>
     <div><b>Horario</b>Lun a vie 9:00–19:00<br>Sáb 9:00–16:00</div>
     <div><b>Síganos</b><a href="https://www.instagram.com/juanito_chomba/" target="_blank" rel="noopener">Instagram</a><br><a href="https://www.tiktok.com/@juanitochombabecerra" target="_blank" rel="noopener">TikTok</a></div>

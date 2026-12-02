@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;background:transparent}
+body{font-family:'Archivo',Arial,sans-serif}
+.lienzo{display:flex;align-items:center;justify-content:center}
+.h{width:1600px;height:560px}
+.c{width:1080px;height:1080px}
+.fondo-azul{background:#0f2240}.fondo-blanco{background:#fff}.fondo-claro{background:#f5f3ee}
+.logo{display:flex;align-items:center;gap:44px}
+.logo img{width:270px;height:270px}
+.txt{display:grid;gap:14px}
+.nombre{display:flex;align-items:center;gap:22px;font-stretch:118%;font-weight:900;font-size:100px;white-space:nowrap;letter-spacing:-.02em;line-height:.9}
+.tres{background:#cf1f2a;color:#fff;border-radius:18px;padding:4px 18px 8px;font-size:90px}
+.sub{font-stretch:125%;font-weight:700;font-size:25px;letter-spacing:.24em;white-space:nowrap;text-transform:uppercase;display:flex;gap:18px;align-items:center}
+.sub i{width:14px;height:14px;border-radius:50%;background:#f4b80a;display:inline-block}
+.barra{height:10px;width:100%;display:grid;grid-template-columns:1fr 1fr 1fr;border-radius:6px;overflow:hidden}
+.barra b:nth-child(1){background:#cf1f2a}.barra b:nth-child(2){background:#f4b80a}.barra b:nth-child(3){background:#2367b4}
+/* colores por fondo */
+.fondo-azul .nombre,.fondo-azul .sub{color:#fff}
+.fondo-blanco .nombre,.fondo-claro .nombre{color:#0f2240}
+.fondo-blanco .sub,.fondo-claro .sub{color:#0f2240}
+.transparente .nombre,.transparente .sub{color:#0f2240}
+/* cuadrado */
+.cuad{display:grid;justify-items:center;gap:40px;text-align:center}
+.cuad img{width:400px;height:400px}
+.cuad .nombre{font-size:96px;justify-content:center}
+.cuad .tres{font-size:86px}
+.cuad .sub{font-size:22px;justify-content:center}
+.cuad .barra{width:620px}
+</style></head>
+<body>
+<div id="v"></div>
+<script>
+var p=new URLSearchParams(location.search),t=p.get('t')||'h',f=p.get('f')||'azul';
+var nombre='<div class="nombre">ALINEACIÓN <span class="tres">3D</span></div>',
+    sub='<div class="sub">Balanceo <i></i> Tren delantero <i></i> La Florida</div>',
+    barra='<div class="barra"><b></b><b></b><b></b></div>';
+var html = t==='c'
+ ? '<div class="lienzo c fondo-'+f+'"><div class="cuad"><img src="icono.svg" alt="">'+nombre+barra+sub+'</div></div>'
+ : '<div class="lienzo h '+(f==='transparente'?'transparente':'fondo-'+f)+'"><div class="logo"><img src="icono.svg" alt=""><div class="txt">'+nombre+barra+sub+'</div></div></div>';
+document.getElementById('v').innerHTML=html;
+</script>
+</body></html>
