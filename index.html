@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Alineación 3D Juancho · Alineación y balanceo en La Florida · Av. Trinidad 1434</title>
 <meta name="description" content="Alineación 3D con equipo Hunter y medición en pantalla, balanceo, cuadraturas, tren delantero, frenos, embrague y neumáticos en Av. Trinidad 1434, La Florida. 4,6 en Google con 87 opiniones. Atendemos sábados.">
-<meta name="robots" content="noindex">
+<link rel="canonical" href="https://cuadraturas.cl/">
 <meta name="theme-color" content="#0f2240">
 <meta property="og:title" content="Alineación 3D y balanceo en La Florida · Av. Trinidad 1434">
 <meta property="og:description" content="Alineación 3D con medición en pantalla, balanceo, tren delantero, frenos y neumáticos. 4,6 en Google con 87 opiniones.">
-<meta property="og:image" content="https://delaguardaagustin.github.io/alineacion-3d-la-florida/assets/v4/fondo-letrero.jpg">
-<meta property="og:url" content="https://delaguardaagustin.github.io/alineacion-3d-la-florida/">
+<meta property="og:image" content="https://cuadraturas.cl/assets/v4/fondo-letrero.jpg">
+<meta property="og:url" content="https://cuadraturas.cl/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="logo/icono.svg" type="image/svg+xml">
@@ -25,8 +25,8 @@
 "geo":{"@type":"GeoCoordinates","latitude":-33.5469232,"longitude":-70.6068826},
 "openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"09:00","closes":"19:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"09:00","closes":"16:00"}],
 "aggregateRating":{"@type":"AggregateRating","ratingValue":"4.6","reviewCount":"87"},
-"sameAs":["https://www.instagram.com/juanito_chomba/","https://www.tiktok.com/@juanitochombabecerra"],
-"image":"https://delaguardaagustin.github.io/alineacion-3d-la-florida/assets/v4/fondo-letrero.jpg"}
+"url":"https://cuadraturas.cl/","sameAs":["https://www.instagram.com/juanito_chomba/","https://www.tiktok.com/@juanitochombabecerra"],
+"image":"https://cuadraturas.cl/assets/v4/fondo-letrero.jpg"}
 </script>
 <style>
 /* Colores sacados de la fachada del taller: pared azul, letras rojas, cartel amarillo */
@@ -636,7 +636,7 @@ if(lt&&!guardado()){
 <script src="asistente.js" defer></script>
 <script>(function(){try{var L=localStorage,S=sessionStorage;if(location.search.indexOf('yo=1')>-1)L.setItem('soy-de-la-casa','1');
 if(L.getItem('soy-de-la-casa')||S.getItem('visita-contada'))return;S.setItem('visita-contada','1');
-var s=location.pathname.split('/').filter(Boolean)[0]||'',c=JSON.stringify({s:s});if(!s)return;
+var s=location.hostname.indexOf('github.io')>-1?(location.pathname.split('/').filter(Boolean)[0]||''):'alineacion-3d-la-florida',c=JSON.stringify({s:s});if(!s)return;
 if(navigator.sendBeacon)navigator.sendBeacon('https://n8n-production-003b9.up.railway.app/webhook/visita',c);else fetch('https://n8n-production-003b9.up.railway.app/webhook/visita',{method:'POST',body:c,keepalive:true});}catch(e){}})();</script>
 </body>
 </html>
