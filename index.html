@@ -4,12 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Alineación 3D Juancho · Alineación y balanceo en La Florida · Av. Trinidad 1434</title>
-<meta name="description" content="Alineación 3D con equipo Hunter y medición en pantalla, balanceo, cuadraturas, tren delantero, frenos, embrague y neumáticos en Av. Trinidad 1434, La Florida. 4,6 en Google con 87 opiniones. Atendemos sábados.">
+<meta name="description" content="Alineación 3D con equipo Hunter, balanceo, cuadraturas, tren delantero, frenos y neumáticos en Av. Trinidad 1434, La Florida. 4,6 en Google (87 opiniones).">
 <link rel="canonical" href="https://cuadraturas.cl/">
 <meta name="theme-color" content="#0f2240">
 <meta property="og:title" content="Alineación 3D y balanceo en La Florida · Av. Trinidad 1434">
 <meta property="og:description" content="Alineación 3D con medición en pantalla, balanceo, tren delantero, frenos y neumáticos. 4,6 en Google con 87 opiniones.">
 <meta property="og:image" content="https://cuadraturas.cl/assets/v4/fondo-letrero.jpg">
+<meta property="og:image:width" content="1600"><meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="Letrero del taller Alineación 3D Juancho en Av. Trinidad 1434, La Florida">
+<meta property="og:locale" content="es_CL"><meta property="og:site_name" content="Alineación 3D Juancho">
 <meta property="og:url" content="https://cuadraturas.cl/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
@@ -280,9 +283,9 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--azul-mur
 .pie a{text-decoration:none;overflow-wrap:anywhere}.pie a:hover{color:#fff}
 .pie-legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding-top:22px;font-size:.85rem}
 @media (max-width:860px){.pie-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:560px){.pie-grid{grid-template-columns:1fr;gap:24px}}
+@media (max-width:560px){.pie-grid{grid-template-columns:1fr;gap:24px}.pie .pie-marca b{font-size:1rem;font-stretch:108%;flex-wrap:wrap;gap:5px}}
 
-.fab{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:59;display:inline-flex;align-items:center;gap:10px;background:#1faa53;color:#fff;text-decoration:none;font-weight:700;font-size:.98rem;padding:14px 20px 14px 16px;border-radius:999px;box-shadow:0 14px 30px -10px rgba(0,0,0,.45);transition:transform .2s}
+.fab{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:59;display:inline-flex;align-items:center;gap:10px;background:#167a3a;color:#fff;text-decoration:none;font-weight:700;font-size:.98rem;padding:14px 20px 14px 16px;border-radius:999px;box-shadow:0 14px 30px -10px rgba(0,0,0,.45);transition:transform .2s}
 .fab:hover{transform:translateY(-2px)}
 .fab svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linejoin:round}
 @media (max-width:600px){.fab{padding:14px}.fab .fab-txt{display:none!important}}
@@ -362,7 +365,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--azul-mur
     </div>
     <div class="marco">
       <video id="vPortada" muted loop playsinline preload="metadata" poster="assets/v3/portada-poster.jpg" aria-label="Video con fotos del taller: sensores, rampa y consola Hunter"
-             data-escritorio="assets/v3/portada.mp4" data-movil="assets/v3/portada.mp4"></video>
+             data-escritorio="assets/v3/portada.mp4" data-movil="assets/v3/portada-movil.mp4"></video>
       <button class="pausa" type="button" id="pausa" aria-label="Pausar el video"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/></svg></button>
       <div class="flota"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></i><div><b>Equipo Hunter 3D</b><span>Medición en las cuatro ruedas</span></div></div>
     </div>
@@ -578,8 +581,8 @@ var D=document,W=window,WA='56958389066',BASE='Hola, vi su página web. ',quieto
 /* video de portada */
 var vp=D.getElementById('vPortada'),bp=D.getElementById('pausa');
 var IP='<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/></svg>',IR='<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg>';
-if(vp){if(quieto){bp.innerHTML=IR;bp.setAttribute('aria-label','Reproducir el video')}else{vp.src=vp.getAttribute('data-escritorio');var pp=vp.play();if(pp&&pp.catch)pp.catch(function(){})}
-  bp.addEventListener('click',function(){if(!vp.src)vp.src=vp.getAttribute('data-escritorio');if(vp.paused){vp.play();bp.innerHTML=IP;bp.setAttribute('aria-label','Pausar el video')}else{vp.pause();bp.innerHTML=IR;bp.setAttribute('aria-label','Reproducir el video')}})}
+if(vp){if(quieto){bp.innerHTML=IR;bp.setAttribute('aria-label','Reproducir el video')}else{vp.src=vp.getAttribute(matchMedia('(max-width:700px)').matches?'data-movil':'data-escritorio');var pp=vp.play();if(pp&&pp.catch)pp.catch(function(){})}
+  bp.addEventListener('click',function(){if(!vp.src)vp.src=vp.getAttribute(matchMedia('(max-width:700px)').matches?'data-movil':'data-escritorio');if(vp.paused){vp.play();bp.innerHTML=IP;bp.setAttribute('aria-label','Pausar el video')}else{vp.pause();bp.innerHTML=IR;bp.setAttribute('aria-label','Reproducir el video')}})}
 /* videos: se reproducen solo cuando se ven */
 [].forEach.call(D.querySelectorAll('.reel video'),function(v){if('IntersectionObserver' in W&&!quieto){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){v.preload='auto';var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()})},{threshold:.4}).observe(v)}else v.controls=true});
 /* frase palabra por palabra */
