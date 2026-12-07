@@ -313,6 +313,8 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--azul-mur
 .js .rev.visto{opacity:1;transform:none}
 </style>
 <script>document.documentElement.classList.add('js')</script>
+<script>(function(){try{if(location.search.indexOf('yo=1')>-1)localStorage.setItem('soy-de-la-casa','1');if(localStorage.getItem('soy-de-la-casa'))return;}catch(e){}
+(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zp5220dvo7");})();</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="logo-icono" viewBox="0 0 120 120"><rect width="120" height="120" rx="28" fill="#0f2240"/><path d="M10 60h100" stroke="#f4b80a" stroke-width="4" stroke-linecap="round"/><path d="M18 54v12M102 54v12" stroke="#f4b80a" stroke-width="4" stroke-linecap="round"/><circle cx="60" cy="60" r="34" fill="#0f2240" stroke="#fff" stroke-width="11"/><circle cx="60" cy="60" r="40.5" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="6 5.2"/><circle cx="60" cy="60" r="18" fill="none" stroke="#cf1f2a" stroke-width="4.5"/><path d="M60 36v12M60 72v12M36 60h12M72 60h12" stroke="#cf1f2a" stroke-width="4.5" stroke-linecap="round"/><circle cx="60" cy="60" r="6" fill="#f4b80a"/></symbol></svg>
@@ -509,7 +511,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--azul-mur
     <div class="rev">
       <div class="sec-cab" style="margin-bottom:28px"><span class="eti"><i aria-hidden="true"><b style="background:var(--rojo)"></b><b style="background:var(--amarillo)"></b><b style="background:var(--azul-muro)"></b></i>Cotizar</span><h2>Cuéntenos de su auto</h2><p>Complete lo que sepa y se abre WhatsApp con el mensaje listo.</p></div>
       <div class="form-caja">
-        <form id="fWa" data-msg="Hola, vi su página web y quiero cotizar: " data-falta="Elija qué necesita para armar el mensaje." novalidate>
+        <form data-clarity-mask="true" id="fWa" data-msg="Hola, vi su página web y quiero cotizar: " data-falta="Elija qué necesita para armar el mensaje." novalidate>
           <label>¿Qué necesita?
             <select id="fServ" required>
               <option value="">Elija una opción</option>
